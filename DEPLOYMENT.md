@@ -14,7 +14,7 @@
 
 ### 2. Настройка переменных окружения
 
-1. Создайте файл `.env`:
+1. Скопируйте `.env.example` в локальный `.env` (для production используйте `.env.production.example` как шаблон). Реальные `.env*` не добавляйте в Git.
    ```env
    # Firebase
    VITE_FIREBASE_API_KEY=your_firebase_api_key
@@ -28,8 +28,10 @@
    DATABASE_URL=postgresql://user:password@localhost:5432/legalmatch
 
    # AI
-   VITE_GEMINI_API_KEY=your_gemini_api_key
+   VITE_GEMINI_API_KEY=
    ```
+
+**Важно:** Vite помещает все `VITE_*` переменные в доступный браузеру JavaScript. Не задавайте секретный Gemini API-ключ в production-сборке; для защищённого использования нужен отдельный серверный API, который хранит ключ на сервере. Текущий клиентский AI-код поддерживает только локальное тестирование с временным ограниченным ключом. Публичная конфигурация Firebase не заменяет правила доступа Firebase.
 
 ### 3. Установка зависимостей
 
